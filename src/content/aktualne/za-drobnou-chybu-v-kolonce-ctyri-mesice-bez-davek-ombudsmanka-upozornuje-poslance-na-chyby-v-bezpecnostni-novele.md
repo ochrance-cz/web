@@ -9,7 +9,7 @@ perex: Ombudsmanka Eva Kostolanská poslala předsedům poslaneckých klubů
   bránit se u soudu. Ombudsmanka proto žádá poslance, aby tyto problémy při
   schvalování zvážili.
 kategorie:
-  - aktualita
+  - tz
 date: '2026-11-27T10:00'
 draft: false
 ---
