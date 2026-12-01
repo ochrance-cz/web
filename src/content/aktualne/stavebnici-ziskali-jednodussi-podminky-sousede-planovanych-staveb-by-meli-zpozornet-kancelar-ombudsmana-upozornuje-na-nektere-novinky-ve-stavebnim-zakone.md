@@ -9,8 +9,10 @@ perex: Od základu mění dosavadní pravidla novela stavebního zákona. Staveb
   projektantů za správnost projektů. I když těžiště změn začíná platit od 1.
   ledna 2027, s prvními novinkami je potřeba počítat už od 1. prosince tohoto
   roku, s dalšími naopak až od 1. ledna 2028.
-kategorie: []
+kategorie:
+  - tz
 draft: false
+date: 2026-12-01T09:00:00.000Z
 ---
 Převažují výhody stavební novely nad nevýhodami? Kancelář ombudsmana a dětského ombudsmana přináší přehled některých základních novinek.
 
