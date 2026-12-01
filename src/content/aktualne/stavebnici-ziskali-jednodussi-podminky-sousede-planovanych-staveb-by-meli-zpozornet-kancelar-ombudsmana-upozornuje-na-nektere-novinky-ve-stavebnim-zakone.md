@@ -12,15 +12,13 @@ perex: Od základu mění dosavadní pravidla novela stavebního zákona. Staveb
 kategorie:
   - tz
 draft: false
-date: 2026-12-01T09:00:00.000Z
+date: '2026-12-01T09:00:00.000Z'
 ---
 Převažují výhody stavební novely nad nevýhodami? Kancelář ombudsmana a dětského ombudsmana přináší přehled některých základních novinek.
 
  
 
-**Novela pomůže stavebníkům rychleji začít realizovat jejich plány**
-
- 
+**Novela pomůže stavebníkům rychleji začít realizovat jejich plány** 
 
 Cest, jak mohou stavebníci urychlit zahájení stavby, se otevírá několik. Některé jsou známé i z dřívějška, jejich úlohu však novela ještě posiluje. K takovým patří tzv. **předběžná informace.** Než stavebník požádá o povolení záměru či stavby, měl by nejprve svůj záměr zkonzultovat se stavebním úřadem a požádat o vydání předběžné informace. Dozví se tak, zda je jeho stavba v území přípustná a za jakých podmínek. Stavebníci tak ušetří svůj čas i finanční prostředky.
 
@@ -28,7 +26,7 @@ Stejně jako dřív může stavebník požádat i o **zrychlené řízení** –
 
 Úplnou novinkou je **povolení záměru uplynutím doby (tzv. fikce povolení)**. To lze uplatnit u jednoduchých staveb a staveb technické infrastruktury. Pokud stavebník požádal o vydání povolení ve zrychleném řízení, ale stavební úřad jej nestihl vydat ve lhůtě 30 dnů, vzniká povolení automaticky.
 
-Novela nyní také výslovně předpokládá **povolení záměru v zastavitelném území**, pokud je v souladu s územním plánem a technickými požadavky**.**
+Novela nyní také výslovně předpokládá **povolení záměru v zastavitelném území**, pokud je v souladu s územním plánem a technickými požadavky.
 
  
 
