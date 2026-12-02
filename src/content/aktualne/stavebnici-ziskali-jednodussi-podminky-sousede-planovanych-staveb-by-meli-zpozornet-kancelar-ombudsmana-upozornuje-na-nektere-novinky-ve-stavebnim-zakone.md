@@ -44,6 +44,6 @@ Do pozadí se dostává **námitka pohody** **bydlení**. Novela předpokládá 
 >
 > [Ochrana přírody a památek v ohrožení kvůli novele stavebního zákona. Ombudsman se obrací na poslance](https://www.ochrance.cz/aktualne/ochrana_prirody_a_pamatek_v_ohrozeni_kvuli_novele_stavebniho_zakona-_ombudsman_se_obraci_na_poslance/) (19. 1. 2026)
 
-[Podrobnější informace k novele stavebního zákona](/assets/c779c7ce77cc-priloha-podrobnejsi-informace-k-novele-stavebniho-.pdf "Otevření do nového okna") (467.9 kB, Adobe Acrobat dokument)
+[Podrobnější informace k novele stavebního zákona](/assets/96d1a554e28b-priloha-podrobnejsi-informace-k-novele-stavebniho-.pdf "Otevření do nového okna") (467.5 kB, Adobe Acrobat dokument)
 
 ##  
