@@ -1,6 +1,7 @@
 ---
 title: Ombudsmanka poprvé v roli národní lidskoprávní instituce hodnotí
   lidskoprávní kondici Česka
+date: 2026-12-10T00:00:00.000Z
 perex: Na Den lidských práv vydává ombudsmanka Eva Kostolanská historicky první
   Zprávu o stavu lidských práv. Poprvé v ní hodnotí Česko z pozice národní
   lidskoprávní instituce (NHRI). Spolu s dětským ombudsmanem Martinem Benešem a
