@@ -83,3 +83,5 @@ Extrémní vedra a sucho už nejsou jen hypotetickým tématem, ale přímou hro
 > <br />
 
 #### <span style="font-size: 1.5em; font-weight: 700;">→</span> [Zpráva o stavu lidských práv](https://www.ochrance.cz/dokument/zprava-o-stavu-lidskych-prav-v-ceske-republice/)
+
+#### <span style="font-size: 1.5em; font-weight: 700;">→</span> [Factsheet ke Zprávě o stavu lidských práv](/assets/6cc11d65b028-zslp-factsheet-a4-50.pdf)
