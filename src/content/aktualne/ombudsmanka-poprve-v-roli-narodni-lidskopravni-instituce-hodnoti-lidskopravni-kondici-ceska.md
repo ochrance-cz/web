@@ -65,3 +65,7 @@ Extrémní vedra a sucho už nejsou jen hypotetickým tématem, ale přímou hro
 > Výběr témat vychází z dosavadní činnosti Kanceláře ombudsmanů, veřejné diskuse, doporučení mezinárodních organizací i zkušeností nevládního sektoru.
 >
 > Poznatky organizací z praxe se promítly do jednotlivých kapitol a vyústily v samostatnou osmou kapitolu **Jak to vidí občanská společnost**, která přináší další témata a příběhy pro co nejpestřejší a nejvěrnější pohled na stav lidských práv v naší zemi.
+
+#### <span style="font-size: 1.5em; font-weight: 700;">→</span> [Zpráva o stavu lidských práv](/dokument/zprava-o-stavu-lidskych-prav-v-ceske-republice/)
+
+#### <span style="font-size: 1.5em; font-weight: 700;">→</span> [Factsheet ke Zprávě o stavu lidských práv](/assets/6cc11d65b028-zslp-factsheet-a4-50.pdf)
