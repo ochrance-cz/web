@@ -81,3 +81,5 @@ Extrémní vedra a sucho už nejsou jen hypotetickým tématem, ale přímou hro
 > Poznatky organizací z praxe se promítly do jednotlivých kapitol a vyústily v samostatnou osmou kapitolu **Jak to vidí občanská společnost**, která přináší další témata a příběhy pro co nejpestřejší a nejvěrnější pohled na stav lidských práv v naší zemi.
 >
 > <br />
+
+[Zpráva o stavu lidských práv.](https://www.ochrance.cz/dokument/zprava-o-stavu-lidskych-prav-v-ceske-republice/)
