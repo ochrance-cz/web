@@ -9,3 +9,5 @@ fileBeforeText: true
 ---
 
 [Factsheet ke Zprávě o stavu lidských práv](/assets/6cc11d65b028-zslp-factsheet-a4-50.pdf)
+
+\{\{\< youtube "https://youtu.be/gm5NVvXy-Ro" \>\}\}
