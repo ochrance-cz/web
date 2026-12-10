@@ -30,10 +30,14 @@ const perexHtml = data.perex ? await renderMarkdown(data.perex) : '';
       <section>
         {perexHtml && <div class="perex" set:html={perexHtml} />}
 
+        {data.fileBeforeText && data.file && (
+          <a href={data.file} class="_button">Stáhnout dokument</a>
+        )}
+
         <MarkdownContent content={entry.body} />
         {entry.id === 'prihlaseni_k_odberu_zpravodaje_ombudsmana' && <NewsletterForm />}
 
-        {data.file && (
+        {!data.fileBeforeText && data.file && (
           <a href={data.file} class="_button">Stáhnout dokument</a>
         )}
 

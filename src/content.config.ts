@@ -161,6 +161,7 @@ export const collections = {
       vystupy: n.array(reference('vystupy'), { label: 'Kategorie výstupů', help: 'Vyberte existující kategorie. Novou přidejte v kolekci Výstupy z činností – kategorie.' }).optional().transform(referenceIds),
       organ: n.enum(['CEDAW', 'OHCHR'], { label: 'Mezinárodní orgán', help: 'Pouze pro vyjádření pro mezinárodní orgány.' }).optional(),
       file: n.file({ label: 'Soubor pro tlačítko Stáhnout dokument', help: 'Volitelný soubor se zobrazí jako samostatné tlačítko pod textem. Ostatní odkazy na soubory vložte přímo do textu dokumentu.' }).optional(),
+      fileBeforeText: n.boolean({ label: 'Tlačítko Stáhnout dokument nad textem', help: 'Zapněte, pokud má být tlačítko se souborem nad textem dokumentu.' }).optional(),
       draft: n.boolean({ label: "Koncept" }).optional().or(blank),
     }),
     cms: { label: 'Dokumenty', order: 3, pathname: [{ literal: 'dokument' }, { field: 'slug' }] },
