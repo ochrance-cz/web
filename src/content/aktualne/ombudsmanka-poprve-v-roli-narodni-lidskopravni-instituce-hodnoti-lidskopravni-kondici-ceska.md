@@ -7,7 +7,8 @@ perex: Na Den lidských práv vydává ombudsmanka Eva Kostolanská historicky p
   zástupcem Vítem Alexanderem Schormem upozorňuje na více než sto tisíc lidí v
   bytové nouzi, nedostatek dětských psychiatrů, váznoucí proměnu ústavů i
   zhoršující se podmínky pro občanskou společnost.
-kategorie: []
+kategorie:
+  - tz
 draft: false
 ---
 *„Lidská práva nejsou abstraktní pojem ze zákonů, ale měřítko každodenní důstojnosti a bezpečí každého z nás. Ve zprávě narážíme na nedostatek dat i roztříštěný postup ministerstev. Upozorňujeme na to v době, kdy vláda navíc zrušila svůj expertní analytický útvar, který dopady jejích kroků na základě dat vyhodnocoval,“* uvádí ombudsmanka Eva Kostolanská.
