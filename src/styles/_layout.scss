@@ -37,6 +37,11 @@ main {
     max-width: 100%;
   }
 
+  // Consecutive YouTube embeds (shortcode output) need breathing room.
+  section div:has(> iframe) + div:has(> iframe) {
+    margin-top: 2rem;
+  }
+
   .image-style-align-left,
   .image-style-align-right {
     margin: 0 1rem 1rem 0;
