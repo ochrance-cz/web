@@ -20,7 +20,10 @@ const lang = 'cs' as const;
 const { entry } = Astro.props;
 const { data } = entry;
 // Pravidlo „jednopísmenkové slovo nezůstává na konci řádku“ platí jen pro tento jeden článek.
-const nbspOnly = entry.id === 'kompostarna-zneprijemnila-zivot-lidem-v-okoli-ombudsmanka-se-zastala-muze-ktereho-stavebni-urad-neprizval-k-rizeni';
+const nbspOnly = [
+  'kompostarna-zneprijemnila-zivot-lidem-v-okoli-ombudsmanka-se-zastala-muze-ktereho-stavebni-urad-neprizval-k-rizeni',
+  'uspesnost-zalob-proti-diskriminaci-roste-vyzkum-zastupce-ombudsmanky-vsak-ukazuje-i-pretrvavajici-problemy',
+].includes(entry.id);
 const fixText = (v: string) => (nbspOnly ? nbspOneLetter(v) : v);
 const fixHtml = (v: string) => (nbspOnly ? nbspOneLetterHtml(v) : v);
 const titleText = fixText(data.title);
