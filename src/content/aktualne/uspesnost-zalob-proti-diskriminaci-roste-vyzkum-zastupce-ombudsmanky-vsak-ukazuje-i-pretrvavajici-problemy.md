@@ -40,15 +40,10 @@ Zákony navíc při dokazování diskriminace nestaví všechny na stejnou start
 >
 > Další významné rozhodnutí se týkalo segregace romských žáků. [Nejvyšší soud](https://rozhodnuti.nsoud.cz/Judikatura/judikatura_ns.nsf/WebSearch/2A32AD763CFC9A92C125889000161213?openDocument\&Highlight=0,) rozhodl, že oddělené vzdělávání romských dětí představuje diskriminaci, i když k němu dojde neúmyslně. Již samotné oddělené vzdělávání na základě etnicity je totiž stigmatizující a znevýhodňující.
 >
-> Ústavní soud zdůraznil povinnost soudů důsledně posuzovat, zda [zaměstnavatelé](https://nalus.usoud.cz/Search/ResultDetail.aspx?id=122365\&pos=1\&cnt=1\&typ=result) a [školy](https://nalus.usoud.cz/Search/ResultDetail.aspx?id=125945\&pos=1\&cnt=1\&typ=result) přijali potřebná přiměřená opatření, která lidem s postižením umožní pracovat nebo se vzdělávat za rovných podmínek.
+> Ústavní soud zdůraznil povinnost soudů důsledně posuzovat, zda zaměstnavatelé a školy přijali potřebná přiměřená opatření, která lidem s postižením umožní pracovat nebo se vzdělávat za rovných podmínek.
 
 Výzkumná zpráva *Rozhodování českých soudů o diskriminačních sporech 2020–2024* analyzuje 212 soudních rozhodnutí vydaných v občanském soudním řízení. Navazuje na předchozí výzkumy ombudsmana zaměřené na období [2010–2014](https://www.ochrance.cz/uploads-import/ESO/CZ_Diskriminace_v_CR_vyzkum_01.pdf) a [2015–2019](https://www.ochrance.cz/dokument/rozhodovani_ceskych_soudu_o_diskriminacnich_sporech_2015_2019/2020-vyzkum_judikatura-dis.pdf). Vedle statistických poznatků přináší rozbor významných soudních případů a doporučení ke zlepšení ochrany před diskriminací.
 
 **Příloha**
 
 [Výzkumná zpráva v plném znění](https://www.ochrance.cz/uploads-import/ESO/54-24-DIS-EN-vyzkum_final_001.pdf)
-
-<br />
-
-<br />
-
