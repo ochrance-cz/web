@@ -22,7 +22,7 @@ Naším cílem je posilovat přístupnost informací pro všechny bez rozdílu. 
 * podílí se na **připomínkování právních předpisů** ombudsmanem a zaujímá stanoviska k jeho strategickým dokumentům týkajícím se práv lidí s postižením,
 * **získává podněty** od lidí s postižením, organizací hájících jejich práva a od pečujících osob,
 * **zajišťuje informovanost** lidí s postižením, organizací hájící jejich práva a široké veřejnosti o činnost ombudsmana v oblasti monitorování podle Úmluvy.
-  Poradní orgán má svůj [Jednací řád](https://cdn.nuasite.com/assets/ochrance-web-lj8h86/media/jednaci_rad_poradniho_organu.doc) a [Statut](https://cdn.nuasite.com/assets/ochrance-web-lj8h86/media/statut_poradniho_organu_2020.docx). [Výstupy](https://www.ochrance.cz/vystupy/poradni-organ-crpd/) poradního orgánu jsou veřejné.
+  Poradní orgán má svůj [Jednací řád](/assets/9e277298c350-jednaci-rad-poradniho-organu-2026.pdf) a [Statut](https://cdn.nuasite.com/assets/ochrance-web-lj8h86/media/statut_poradniho_organu_2020.docx). [Výstupy](https://www.ochrance.cz/vystupy/poradni-organ-crpd/) poradního orgánu jsou veřejné.
 
 \{\{\< /rozbal >}}
 
