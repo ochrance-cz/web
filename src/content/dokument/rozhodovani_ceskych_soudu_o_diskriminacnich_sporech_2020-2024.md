@@ -1,6 +1,5 @@
 ---
 title: Rozhodování českých soudů o diskriminačních sporech 2020–2024
-perex: "Jak čeští soudy rozhodují o diskriminačních sporech v letech 2020 až 2024."
 date: 2026-12-15T00:00:00.000Z
 vystupy:
   - vyzkumy
