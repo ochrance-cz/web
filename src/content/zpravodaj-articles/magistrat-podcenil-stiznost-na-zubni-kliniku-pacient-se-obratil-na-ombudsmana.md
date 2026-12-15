@@ -1,7 +1,7 @@
 ---
 parent: zpravodaj-ombudsmana-a-detskeho-ombudsmana-za-zari-a-rijen-2026
-title: "Magistrát podcenil stížnost na zubní kliniku. Pacient se obrátil na
-  ombudsmana "
+title: "Magistrát podcenil stížnost na ortodontickou kliniku. Pacient se obrátil
+  na ombudsmana "
 order: 9
 section: Pomohli jsme napravit chybu úřadu
 id: 1674/2024/VOP
