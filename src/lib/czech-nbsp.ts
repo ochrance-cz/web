@@ -21,3 +21,12 @@ export function nbspOneLetterHtml(html: string | undefined | null): string {
     .map((part) => (part.startsWith('<') ? part : nbspOneLetter(part)))
     .join('');
 }
+
+/** Keep year ranges like "2010–2014" on one line: word joiner (U+2060) on both sides of the dash. */
+export function joinYearRangesHtml(html: string | undefined | null): string {
+  if (!html) return '';
+  return html
+    .split(/(<[^>]*>)/)
+    .map((part) => (part.startsWith('<') ? part : part.replace(/(\d{4})\s*–\s*(\d{4})/g, '$1\u2060–\u2060$2')))
+    .join('');
+}
