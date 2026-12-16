@@ -1,13 +1,13 @@
 ---
 title: Využívejme nové AI technologie, ale chraňme lidi před jejich riziky.
-  Ombudsmanka Kostolanská se zasazuje o přísný výklad pokynů Evropské komise
+  Ombudsmanka Kostolanská se zasazuje o přísný výklad pokynů Evropské komise
 date: '2026-12-16T08:15'
-perex: "Umělá inteligence (AI) může významně rozhodnout o životě konkrétních
+perex: "Umělá inteligence (AI) může významně rozhodnout o životě konkrétních
   lidí. Proto Evropská komise připravuje výkladové pokyny, jak rozpoznat vysoce
   rizikové AI systémy. Ombudsmanka Eva Kostolanská komisi ve svých připomínkách
-  navrhuje, aby výjimky z pravidel vykládala úzce. Na rozdíl od ní se například
-  domnívá, že vysoce rizikové jsou i systémy, které automaticky rozpoznají údaje
-  v životopisech a uloží je do databáze, nebo u významných on-line zkoušek
+  navrhuje, aby výjimky z pravidel vykládala úzce. Na rozdíl od ní se například
+  domnívá, že vysoce rizikové jsou i systémy, které automaticky rozpoznají údaje
+  v životopisech a uloží je do databáze, nebo u významných on-line zkoušek
   ověřují totožnost studentů. "
 kategorie:
   - tz
