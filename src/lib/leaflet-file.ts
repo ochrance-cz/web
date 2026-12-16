@@ -7,15 +7,26 @@ type Locale = 'cs' | 'en';
 // The CMS stores every upload under a random UUID, so a replaced file gets a new address.
 const UPLOAD = /^\/uploads\/[^/]+\.([a-z0-9]{1,8})$/i;
 
+type Section = 'letaky' | 'dokument';
+
 /**
- * The stable address of a leaflet's main file, derived from its slug:
- * `/letaky/<slug>/<slug>.pdf`, the shape the leaflets had before the CMS.
- * Only files uploaded through the CMS get one; the imported ones keep their own path.
+ * The stable address of a leaflet's or document's main file, derived from its slug:
+ * `/letaky/<slug>/<slug>.pdf`, the shape the leaflets had before the CMS, and likewise
+ * `/dokument/<slug>/<slug>.pdf`. Only files uploaded through the CMS get one; the
+ * imported ones keep their own path.
  */
-export function leafletFilePath(locale: Locale, slug: string, file: string | undefined): string | undefined {
+function mainFilePath(section: Section, locale: Locale, slug: string, file: string | undefined): string | undefined {
   const ext = file?.match(UPLOAD)?.[1]?.toLowerCase();
   if (!ext) return undefined;
-  return `${locale === 'en' ? '/en' : ''}/letaky/${slug}/${slug}.${ext}`;
+  return `${locale === 'en' ? '/en' : ''}/${section}/${slug}/${slug}.${ext}`;
+}
+
+export function leafletFilePath(locale: Locale, slug: string, file: string | undefined): string | undefined {
+  return mainFilePath('letaky', locale, slug, file);
+}
+
+export function documentFilePath(locale: Locale, slug: string, file: string | undefined): string | undefined {
+  return mainFilePath('dokument', locale, slug, file);
 }
 
 /** Where pages link the file. The address exists only in the build, so `astro dev` and the CMS preview link the upload itself. */
@@ -23,18 +34,27 @@ export function leafletFileHref(locale: Locale, slug: string, file: string | und
   return (import.meta.env.PROD && leafletFilePath(locale, slug, file)) || file;
 }
 
-const COLLECTIONS: [Locale, string][] = [['cs', 'src/content/letaky'], ['en', 'src/content/letaky-en']];
+export function documentFileHref(locale: Locale, slug: string, file: string | undefined): string | undefined {
+  return (import.meta.env.PROD && documentFilePath(locale, slug, file)) || file;
+}
 
-/** Each leaflet with an uploaded main file: its stable address and the upload it serves. */
-export async function leafletFiles(): Promise<{ from: string; file: string }[]> {
+const COLLECTIONS: [Section, Locale, string][] = [
+  ['letaky', 'cs', 'src/content/letaky'],
+  ['letaky', 'en', 'src/content/letaky-en'],
+  ['dokument', 'cs', 'src/content/dokument'],
+  ['dokument', 'en', 'src/content/dokument-en'],
+];
+
+/** Each leaflet and document with an uploaded main file: its stable address and the upload it serves. */
+export async function mainFiles(): Promise<{ from: string; file: string }[]> {
   const files: { from: string; file: string }[] = [];
-  for (const [locale, dir] of COLLECTIONS) {
+  for (const [section, locale, dir] of COLLECTIONS) {
     const names = await readdir(dir).catch(() => [] as string[]);
     for (const name of names.filter(n => n.endsWith('.md')).sort()) {
       const text = await readFile(join(dir, name), 'utf-8');
       const frontmatter = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       const file = frontmatter.match(/^file:\s*['"]?([^'"\n]+?)['"]?\s*$/m)?.[1];
-      const from = leafletFilePath(locale, name.slice(0, -'.md'.length), file);
+      const from = mainFilePath(section, locale, name.slice(0, -'.md'.length), file);
       if (from && file) files.push({ from, file });
     }
   }
@@ -76,18 +96,6 @@ export async function namedFiles(warn: (message: string) => void = console.warn)
 }
 
 /**
- * Where pages link an upload: its stable address when an entry of the collection
- * serves it, so a link copied from the page survives the next replacement. Like the
- * leaflets, only in the build; `astro dev` and the CMS preview link the upload itself.
- */
-let namedByFile: Promise<Map<string, string>> | undefined;
-export async function namedFileHref(file: string | undefined): Promise<string | undefined> {
-  if (!file || !import.meta.env.PROD) return file;
-  namedByFile ??= namedFiles(() => {}).then(files => new Map(files.map(({ from, file }) => [file, from])));
-  return (await namedByFile).get(file) ?? file;
-}
-
-/**
  * Copy each leaflet's current upload to its stable address in the build and return
  * the `_redirects` rules that serve it there. A redirect would leave the upload's
  * random name in the address bar, and editors copy links from there.
@@ -96,7 +104,7 @@ export async function namedFileHref(file: string | undefined): Promise<string | 
  */
 async function publishLeafletFiles(dist: URL, warn: (message: string) => void): Promise<string[]> {
   const rules: string[] = [];
-  for (const { from, file } of [...await leafletFiles(), ...await namedFiles(warn)]) {
+  for (const { from, file } of [...await mainFiles(), ...await namedFiles(warn)]) {
     const source = new URL(`.${file}`, dist);
     const target = new URL(`.${from}`, dist);
     try {
@@ -133,7 +141,7 @@ export function leafletFileAddresses(): AstroIntegration {
           .split('\n')
           .filter(line => line.trim() && !sources.has(line.trim().split(/\s+/)[0]));
         await writeFile(target, [...rules, ...built, ''].join('\n'), 'utf-8');
-        logger.info(`Published ${rules.length} leaflet and named files at their stable addresses`);
+        logger.info(`Published ${rules.length} leaflet, document and named files at their stable addresses`);
       },
     },
   };

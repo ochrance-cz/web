@@ -160,7 +160,7 @@ export const collections = {
       perex: n.textarea({ label: 'Perex' }).optional(),
       vystupy: n.array(reference('vystupy'), { label: 'Kategorie výstupů', help: 'Vyberte existující kategorie. Novou přidejte v kolekci Výstupy z činností – kategorie.' }).optional().transform(referenceIds),
       organ: n.enum(['CEDAW', 'OHCHR'], { label: 'Mezinárodní orgán', help: 'Pouze pro vyjádření pro mezinárodní orgány.' }).optional(),
-      file: n.file({ label: 'Soubor pro tlačítko Stáhnout dokument', help: 'Volitelný soubor se zobrazí jako samostatné tlačítko pod textem. Ostatní odkazy na soubory vložte přímo do textu dokumentu.' }).optional(),
+      file: n.file({ label: 'Soubor pro tlačítko Stáhnout dokument', help: 'Volitelný soubor se zobrazí jako samostatné tlačítko pod textem. Má stálou adresu www.ochrance.cz/dokument/<adresa dokumentu>/<adresa dokumentu>.pdf: novou verzi nahrajte sem a adresa zůstane stejná. Do QR kódů a odkazů dávejte tuto adresu. Ostatní odkazy na soubory vložte přímo do textu dokumentu.' }).optional(),
       fileBeforeText: n.boolean({ label: 'Tlačítko Stáhnout dokument nad textem', help: 'Zapněte, pokud má být tlačítko se souborem nad textem dokumentu.' }).optional(),
       draft: n.boolean({ label: "Koncept" }).optional().or(blank),
     }),
@@ -174,7 +174,7 @@ export const collections = {
       perex: n.textarea({ label: 'Lead' }).optional(),
       vystupy: n.array(reference('vystupy-en'), { label: 'Output categories', help: 'Select existing categories. Add a new one in the Publications – categories collection.' }).optional().transform(referenceIds),
       organ: n.enum(['CEDAW', 'OHCHR'], { label: 'International body', help: 'Only for statements to international bodies.' }).optional(),
-      file: n.file({ label: 'File for the Download document button', help: 'Optional file shown as a separate button below the text. Insert other file links directly into the document text.' }).optional(),
+      file: n.file({ label: 'File for the Download document button', help: 'Optional file shown as a separate button below the text. It has a stable address, www.ochrance.cz/en/dokument/<document address>/<document address>.pdf: upload a new version here and the address stays the same. Use this address in QR codes and links. Insert other file links directly into the document text.' }).optional(),
     }),
     cms: { label: 'Documents', order: 200, group: 'Anglická verze webu', pathname: [{ literal: 'en' }, { literal: 'dokument' }, { field: 'slug' }] },
   }),
@@ -750,13 +750,14 @@ export const collections = {
     }),
     cms: { label: 'Sitewide notice bar', order: 200, group: 'Anglická verze webu', fragment: true, previewOf: '/en/' },
   }),
-  // Files with an address the editors name and keep: replacing the file leaves the
-  // address, so printed QR codes and links between leaflets keep working (src/lib/leaflet-file.ts).
+  // Other files with an address the editors name and keep, such as PDFs linked from text or a short
+  // address for a QR code: replacing the file leaves the address (src/lib/leaflet-file.ts). The main
+  // files of leaflets and documents have a stable address of their own.
   soubory: defineCmsCollection({
     loader: glob({ pattern: BUNDLE, base: './src/content/soubory', generateId: indexEntryId }),
     schema: n.object({
       date: n.date({ label: 'Datum publikace', help: 'U souboru nemá význam, ponechte prázdné.' }).nullable().optional(),
-      title: n.text({ label: 'Název', help: 'Jen pro přehled v administraci. Adresa souboru je www.ochrance.cz/soubory/<adresa záznamu>.<přípona souboru>, například /soubory/zprava-o-stavu-lidskych-prav-2026.pdf.' }),
+      title: n.text({ label: 'Název', help: 'Jen pro přehled v administraci. Adresa souboru je www.ochrance.cz/soubory/<adresa záznamu>.<přípona souboru>. Hlavní soubory letáků a dokumentů mají stálou adresu samy, sem patří ostatní soubory, třeba PDF odkazovaná z textu nebo krátká adresa do QR kódu.' }),
       file: n.file({ label: 'Soubor', help: 'Novou verzi nahrajte sem místo staré. Adresa zůstane stejná, změna se projeví po nasazení.' }).optional(),
     }),
     cms: { label: 'Soubory se stálou adresou', order: 90, group: 'Další obsah', fragment: true, previewOf: '/' },
