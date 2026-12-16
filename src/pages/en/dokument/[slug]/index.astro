@@ -1,5 +1,6 @@
 ---
 // Document detail (en) — mirrors layouts/dokument/single.html.
+import { namedFileHref } from '../../../../lib/leaflet-file';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import TextHeader from '../../../../components/TextHeader.astro';
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
+const fileHref = await namedFileHref(data.file);
 
 const terms = await getCollection('vystupy-en');
 const termTitle = new Map(terms.map((t) => [t.id, t.data.title as string]));
@@ -31,7 +33,7 @@ const perexHtml = data.perex ? await renderMarkdown(data.perex) : '';
         <MarkdownContent content={entry.body} />
 
         {data.file && (
-          <a href={data.file} class="_button">Download document</a>
+          <a href={fileHref} class="_button">Download document</a>
         )}
 
       </section>

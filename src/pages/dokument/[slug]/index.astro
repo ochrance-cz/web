@@ -1,5 +1,6 @@
 ---
 // Document detail — mirrors layouts/dokument/single.html.
+import { namedFileHref } from '../../../lib/leaflet-file';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TextHeader from '../../../components/TextHeader.astro';
@@ -14,6 +15,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
+const fileHref = await namedFileHref(data.file);
 
 // Resolve vystupy term slugs → titles (collection may be empty in isolation).
 const terms = await getCollection('vystupy');
@@ -31,14 +33,14 @@ const perexHtml = data.perex ? await renderMarkdown(data.perex) : '';
         {perexHtml && <div class="perex" set:html={perexHtml} />}
 
         {data.fileBeforeText && data.file && (
-          <a href={data.file} class="_button">Stáhnout dokument</a>
+          <a href={fileHref} class="_button">Stáhnout dokument</a>
         )}
 
         <MarkdownContent content={entry.body} />
         {entry.id === 'prihlaseni_k_odberu_zpravodaje_ombudsmana' && <NewsletterForm />}
 
         {!data.fileBeforeText && data.file && (
-          <a href={data.file} class="_button">Stáhnout dokument</a>
+          <a href={fileHref} class="_button">Stáhnout dokument</a>
         )}
 
       </section>

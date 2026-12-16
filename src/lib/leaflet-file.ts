@@ -41,31 +41,50 @@ export async function leafletFiles(): Promise<{ from: string; file: string }[]> 
   return files;
 }
 
-// Any file uploaded to the site, for the collection below.
-const SITE_FILE = /^\/[^?#]+\.([a-z0-9]{1,8})$/i;
 const NAMED_FILES = 'src/content/soubory';
+
+/** The address part an entry's file name gives: lowercase, without diacritics or other characters. */
+function addressSlug(name: string): string {
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
 
 /**
  * The stable address of a file in the "Soubory se stálou adresou" collection:
- * `/soubory/<slug>.<ext>`, with the extension of the file it serves now. Editors
+ * `/soubory/<slug>.<ext>`, with the extension of the upload it serves now. Editors
  * choose the name and can replace the file without changing the address.
  */
 export function namedFilePath(slug: string, file: string | undefined): string | undefined {
-  const ext = file?.match(SITE_FILE)?.[1]?.toLowerCase();
-  return ext ? `/soubory/${slug}.${ext}` : undefined;
+  const ext = file?.match(UPLOAD)?.[1]?.toLowerCase();
+  const name = addressSlug(slug);
+  return ext && name ? `/soubory/${name}.${ext}` : undefined;
 }
 
-/** Each entry of the collection with a file: its stable address and the upload it serves. */
-export async function namedFiles(): Promise<{ from: string; file: string }[]> {
+/** Each entry of the collection with an uploaded file: its stable address and the upload it serves. */
+export async function namedFiles(warn: (message: string) => void = console.warn): Promise<{ from: string; file: string }[]> {
   const files: { from: string; file: string }[] = [];
   const names = await readdir(NAMED_FILES).catch(() => [] as string[]);
   for (const name of names.filter(n => /\.ya?ml$/.test(n)).sort()) {
     const text = await readFile(join(NAMED_FILES, name), 'utf-8');
     const file = text.match(/^file:\s*['"]?([^'"\n]+?)['"]?\s*$/m)?.[1];
+    if (!file) continue;
     const from = namedFilePath(name.replace(/\.ya?ml$/, ''), file);
-    if (from && file) files.push({ from, file });
+    if (from) files.push({ from, file });
+    else warn(`Named file ${name}: ${file} is not an upload under /uploads/, no stable address published`);
   }
   return files;
+}
+
+/**
+ * Where pages link an upload: its stable address when an entry of the collection
+ * serves it, so a link copied from the page survives the next replacement. Like the
+ * leaflets, only in the build; `astro dev` and the CMS preview link the upload itself.
+ */
+let namedByFile: Promise<Map<string, string>> | undefined;
+export async function namedFileHref(file: string | undefined): Promise<string | undefined> {
+  if (!file || !import.meta.env.PROD) return file;
+  namedByFile ??= namedFiles(() => {}).then(files => new Map(files.map(({ from, file }) => [file, from])));
+  return (await namedByFile).get(file) ?? file;
 }
 
 /**
@@ -77,7 +96,7 @@ export async function namedFiles(): Promise<{ from: string; file: string }[]> {
  */
 async function publishLeafletFiles(dist: URL, warn: (message: string) => void): Promise<string[]> {
   const rules: string[] = [];
-  for (const { from, file } of [...await leafletFiles(), ...await namedFiles()]) {
+  for (const { from, file } of [...await leafletFiles(), ...await namedFiles(warn)]) {
     const source = new URL(`.${file}`, dist);
     const target = new URL(`.${from}`, dist);
     try {
