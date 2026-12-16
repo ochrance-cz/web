@@ -41,7 +41,13 @@ const core = createCmsCore({
   },
 });
 const report = await checkContent(disk);
-assert.deepEqual(report.findings, [], 'Nua content validation');
+// Soubory se stálou adresou starts empty: editors add an entry only when a file needs its own address.
+const allowedEmpty = new Set(['soubory']);
+assert.deepEqual(
+  report.findings.filter(finding => !(finding.code === 'config/empty-collection' && allowedEmpty.has(finding.field ?? ''))),
+  [],
+  'Nua content validation',
+);
 const collections = await core.scanCollections();
 assert.deepEqual(collections.dokument.fields.find(field => field.name === 'organ')?.options, ['CEDAW', 'OHCHR'], 'international statement organ is an editor picker');
 assert.ok(collections.pusobnost.entries?.some(entry => entry.slug === 'ochrana-prosazovani-zakladnich-prav-nhri'), 'published NHRI page is editable');
