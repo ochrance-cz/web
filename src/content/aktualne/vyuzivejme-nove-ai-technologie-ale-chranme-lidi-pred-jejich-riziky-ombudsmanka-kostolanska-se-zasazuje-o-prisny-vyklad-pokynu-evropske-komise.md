@@ -19,13 +19,12 @@ draft: false
 >
 > [Akt o umělé inteligenci definuje čtyři úrovně rizika pro systémy AI](https://digital-strategy.ec.europa.eu/cs/policies/regulatory-framework-ai#1720699867912-0)
 >
-> 1. Nepřijatelné riziko: Tyto systémy jsou zakázané.
->
-> 2. Vysoké riziko: Od 2. prosince 2027 budou vysoce rizikové systémy před uvedením na trh podléhat přísným povinnostem.
->
-> 3. Omezené riziko: Klade se důraz na transparentnost. U výstupů je nutné označit AI obsah.
->
-> 4. Minimální nebo žádné riziko: Žádná pravidla nejsou zavedena.
+> <ol style="margin-bottom: 0">
+>   <li>Nepřijatelné riziko: Tyto systémy jsou zakázané.</li>
+>   <li>Vysoké riziko: Od 2. prosince 2027 budou vysoce rizikové systémy před uvedením na trh podléhat přísným povinnostem.</li>
+>   <li>Omezené riziko: Klade se důraz na transparentnost. U výstupů je nutné označit AI obsah.</li>
+>   <li style="margin-bottom: 0">Minimální nebo žádné riziko: Žádná pravidla nejsou zavedena.</li>
+> </ol>
 
 > **Jakou roli má ombudsmanka v oblasti umělé inteligence?**
 >
@@ -43,49 +42,41 @@ Zda výjimka platí, posuzuje sám poskytovatel systému (typicky soukromá firm
 
 > **Příklady konkrétních situací, kdy se ombudsmanka rozchází s názorem Evropské komise**
 >
-> * **Ověření totožnosti studenta během významné on-line zkoušky:**
+> <ul style="margin-top: 2rem; margin-bottom: 1rem">
+>   <li style="margin-bottom: 0"><strong>Ověření totožnosti studenta během významné on-line zkoušky:</strong></li>
+> </ul>
 >
 > **Evropská komise** v této situaci považuje umělou inteligenci za pomocný nástroj, pokud konečné rozhodnutí dělá člověk.
 >
 > **Ombudsmanka** upozorňuje, že chyba biometrického ověření může studentovi znemožnit účast na důležité zkoušce, a tím ohrozit jeho další studijní příležitosti. Proto navrhuje, aby se na takové systémy u významných zkoušek výjimka nevztahovala.
 >
-> * **Třídění životopisů**
+> <ul style="margin-bottom: 1rem">
+>   <li style="margin-bottom: 0"><strong>Třídění životopisů</strong></li>
+> </ul>
 >
 > **Evropská komise** považuje za pomocný takový nástroj umělé inteligence, který v životopisech rozpozná informace a podle nich je uspořádá do databáze, pokud už v ní dále vyhledávají personalisté.
 >
 > **Ombudsmanka** upozorňuje, že problém může vzniknout už v prvním kroku samotného třídění. Systém si nemusí poradit například s netypicky uspořádaným životopisem. Nebo špatně zpracuje několikaletou pracovní pauzu, vzniklou kvůli rodičovské dovolené či péči o blízkého. Uchazeč může být znevýhodněný dříve, než se jeho životopis dostane do rukou personalisty.
 >
-> * **Vyhodnocování rizik podle lokality v policejní činnosti**
->
->  
+> <ul style="margin-bottom: 1rem">
+>   <li style="margin-bottom: 0"><strong>Vyhodnocování rizik podle lokality v policejní činnosti</strong></li>
+> </ul>
 >
 > **Evropská komise** nepovažuje za vysoce rizikovou AI, která pro policii vyhodnocuje riziko pro určitou oblast, pokud neposuzuje konkrétní lidi.
->
->  
 >
 > **Ombudsmanka** upozorňuje, že pokud AI označí určitou oblast za rizikovější a doporučí tam více policejní přítomnost, může to znevýhodnit místní obyvatele. Čím více kontrol policie provádí, tím více incidentů zaznamená. Systém  pak z těchto údajů znovu vychází a riziko dál zvyšuje.
 
 > **Jaké pojistky musí mít vysoce rizikové systémy umělé inteligence podle nařízení o umělé inteligenci?**
 >
 >
-> * **Povinný lidský dohled:** Vysoce rizikový systém nesmí běžet bez kontroly. Provozovatel musí zajistit účinný dohled proškoleným člověkem.
->
->
-> * **Právo na vysvětlení**: Člověk musí dostat jasné vysvětlení, pokud má rozhodnutí AI vliv na jeho práva (např. neudělení dávky, zamítnutí úvěru či vyřazení z náboru).
->
->
-> * **Předchozí posouzení dopadů na lidská práva**: Úřady a poskytovatelé veřejných služeb musí ještě před spuštěním systému detailně zhodnotit, jak technologie dopadne na práva lidí a skupin obyvatel ve zranitelném postavení (např. děti, lidé s postižením či starší lidi).
->
->
-> * **Ochrana před diskriminací**: Algoritmy a trénovací data musí být testovány tak, aby bylo možné odhalovat a předcházet zkreslení, které může lidi diskriminovat.
->
->
-> * **Černá skříňka se záznamem (auditovatelnost)**: Systém musí automaticky uchovávat detailní provozní záznamy. Při stížnosti či soudním sporu musí být zpětně dohledatelné, jak systém pracoval.
->
->
-> * **Veřejná kontrola:** U vysoce rizikových systémů platí registrační povinnosti, díky nimž lze řadu z nich dohledat ve veřejné evropské databázi.
->
-> <br />
+> <ul style="margin-bottom: 0">
+>   <li><strong>Povinný lidský dohled:</strong> Vysoce rizikový systém nesmí běžet bez kontroly. Provozovatel musí zajistit účinný dohled proškoleným člověkem.</li>
+>   <li><strong>Právo na vysvětlení</strong>: Člověk musí dostat jasné vysvětlení, pokud má rozhodnutí AI vliv na jeho práva (např. neudělení dávky, zamítnutí úvěru či vyřazení z náboru).</li>
+>   <li><strong>Předchozí posouzení dopadů na lidská práva</strong>: Úřady a poskytovatelé veřejných služeb musí ještě před spuštěním systému detailně zhodnotit, jak technologie dopadne na práva lidí a skupin obyvatel ve zranitelném postavení (např. děti, lidé s postižením či starší lidi).</li>
+>   <li><strong>Ochrana před diskriminací</strong>: Algoritmy a trénovací data musí být testovány tak, aby bylo možné odhalovat a předcházet zkreslení, které může lidi diskriminovat.</li>
+>   <li><strong>Černá skříňka se záznamem (auditovatelnost)</strong>: Systém musí automaticky uchovávat detailní provozní záznamy. Při stížnosti či soudním sporu musí být zpětně dohledatelné, jak systém pracoval.</li>
+>   <li style="margin-bottom: 0"><strong>Veřejná kontrola:</strong> U vysoce rizikových systémů platí registrační povinnosti, díky nimž lze řadu z nich dohledat ve veřejné evropské databázi.</li>
+> </ul>
 
 > **Časová osa kroků k bezpečnému používání umělé inteligence**
 >
