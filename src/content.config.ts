@@ -750,6 +750,18 @@ export const collections = {
     }),
     cms: { label: 'Sitewide notice bar', order: 200, group: 'Anglická verze webu', fragment: true, previewOf: '/en/' },
   }),
+  // Files with an address the editors name and keep: replacing the file leaves the
+  // address, so printed QR codes and links between leaflets keep working (src/lib/leaflet-file.ts).
+  soubory: defineCmsCollection({
+    loader: glob({ pattern: BUNDLE, base: './src/content/soubory', generateId: indexEntryId }),
+    schema: n.object({
+      date: n.date({ label: 'Datum publikace', help: 'U souboru nemá význam, ponechte prázdné.' }).nullable().optional(),
+      title: n.text({ label: 'Název', help: 'Jen pro přehled v administraci. Adresa souboru je www.ochrance.cz/soubory/<adresa záznamu>.<přípona souboru>, například /soubory/zprava-o-stavu-lidskych-prav-2026.pdf.' }),
+      file: n.file({ label: 'Soubor', help: 'Novou verzi nahrajte sem místo staré. Adresa zůstane stejná, změna se projeví po nasazení.' }).optional(),
+    }),
+    cms: { label: 'Soubory se stálou adresou', order: 90, group: 'Další obsah', fragment: true, previewOf: '/' },
+  }),
+
   // One switch for the AI chatbot on every Czech and English page.
   chatbot: defineCmsCollection({
     loader: glob({ pattern: SINGLE, base: './src/content/chatbot', }),

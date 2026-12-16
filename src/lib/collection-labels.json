@@ -115,5 +115,8 @@
   },
   "chatbot": {
     "label": "AI chatbot"
+  },
+  "soubory": {
+    "label": "Soubory se stálou adresou"
   }
 }

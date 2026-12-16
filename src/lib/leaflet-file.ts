@@ -41,6 +41,33 @@ export async function leafletFiles(): Promise<{ from: string; file: string }[]> 
   return files;
 }
 
+// Any file uploaded to the site, for the collection below.
+const SITE_FILE = /^\/[^?#]+\.([a-z0-9]{1,8})$/i;
+const NAMED_FILES = 'src/content/soubory';
+
+/**
+ * The stable address of a file in the "Soubory se stálou adresou" collection:
+ * `/soubory/<slug>.<ext>`, with the extension of the file it serves now. Editors
+ * choose the name and can replace the file without changing the address.
+ */
+export function namedFilePath(slug: string, file: string | undefined): string | undefined {
+  const ext = file?.match(SITE_FILE)?.[1]?.toLowerCase();
+  return ext ? `/soubory/${slug}.${ext}` : undefined;
+}
+
+/** Each entry of the collection with a file: its stable address and the upload it serves. */
+export async function namedFiles(): Promise<{ from: string; file: string }[]> {
+  const files: { from: string; file: string }[] = [];
+  const names = await readdir(NAMED_FILES).catch(() => [] as string[]);
+  for (const name of names.filter(n => /\.ya?ml$/.test(n)).sort()) {
+    const text = await readFile(join(NAMED_FILES, name), 'utf-8');
+    const file = text.match(/^file:\s*['"]?([^'"\n]+?)['"]?\s*$/m)?.[1];
+    const from = namedFilePath(name.replace(/\.ya?ml$/, ''), file);
+    if (from && file) files.push({ from, file });
+  }
+  return files;
+}
+
 /**
  * Copy each leaflet's current upload to its stable address in the build and return
  * the `_redirects` rules that serve it there. A redirect would leave the upload's
@@ -50,7 +77,7 @@ export async function leafletFiles(): Promise<{ from: string; file: string }[]> 
  */
 async function publishLeafletFiles(dist: URL, warn: (message: string) => void): Promise<string[]> {
   const rules: string[] = [];
-  for (const { from, file } of await leafletFiles()) {
+  for (const { from, file } of [...await leafletFiles(), ...await namedFiles()]) {
     const source = new URL(`.${file}`, dist);
     const target = new URL(`.${from}`, dist);
     try {
@@ -87,7 +114,7 @@ export function leafletFileAddresses(): AstroIntegration {
           .split('\n')
           .filter(line => line.trim() && !sources.has(line.trim().split(/\s+/)[0]));
         await writeFile(target, [...rules, ...built, ''].join('\n'), 'utf-8');
-        logger.info(`Published ${rules.length} leaflet files at their stable addresses`);
+        logger.info(`Published ${rules.length} leaflet and named files at their stable addresses`);
       },
     },
   };

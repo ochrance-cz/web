@@ -4,7 +4,7 @@ date: '2026-12-10'
 vystupy:
   - zprava-o-stavu-lidskych-prav
 draft: false
-file: /uploads/9d1db620-cfc2-4528-a15b-977072b7e0c3.pdf
+file: /uploads/b69c09f7-a96a-4a90-a0db-975e8dfde12f.pdf
 fileBeforeText: true
 ---
 [Prezentace Zprávy o stavu lidských práv](/assets/175859923687-zprava-o-stavu-lidskych-prav-prezentace.pdf)
