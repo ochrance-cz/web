@@ -64,8 +64,6 @@ Zda výjimka platí, posuzuje sám poskytovatel systému (typicky soukromá firm
 >  
 >
 > **Ombudsmanka** upozorňuje, že pokud AI označí určitou oblast za rizikovější a doporučí tam více policejní přítomnost, může to znevýhodnit místní obyvatele. Čím více kontrol policie provádí, tím více incidentů zaznamená. Systém  pak z těchto údajů znovu vychází a riziko dál zvyšuje.
->
-> <br />
 
 > **Jaké pojistky musí mít vysoce rizikové systémy umělé inteligence podle nařízení o umělé inteligenci?**
 >
