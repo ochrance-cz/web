@@ -46,25 +46,25 @@ Zda výjimka platí, posuzuje sám poskytovatel systému (typicky soukromá firm
 >   <li style="margin-bottom: 0"><strong>Ověření totožnosti studenta během významné on-line zkoušky:</strong></li>
 > </ul>
 >
-> **Evropská komise** v této situaci považuje umělou inteligenci za pomocný nástroj, pokud konečné rozhodnutí dělá člověk.
+> <p style="margin-left: 1.3rem"><strong>Evropská komise</strong> v této situaci považuje umělou inteligenci za pomocný nástroj, pokud konečné rozhodnutí dělá člověk.</p>
 >
-> **Ombudsmanka** upozorňuje, že chyba biometrického ověření může studentovi znemožnit účast na důležité zkoušce, a tím ohrozit jeho další studijní příležitosti. Proto navrhuje, aby se na takové systémy u významných zkoušek výjimka nevztahovala.
+> <p style="margin-left: 1.3rem"><strong>Ombudsmanka</strong> upozorňuje, že chyba biometrického ověření může studentovi znemožnit účast na důležité zkoušce, a tím ohrozit jeho další studijní příležitosti. Proto navrhuje, aby se na takové systémy u významných zkoušek výjimka nevztahovala.</p>
 >
 > <ul style="margin-bottom: 1rem">
 >   <li style="margin-bottom: 0"><strong>Třídění životopisů</strong></li>
 > </ul>
 >
-> **Evropská komise** považuje za pomocný takový nástroj umělé inteligence, který v životopisech rozpozná informace a podle nich je uspořádá do databáze, pokud už v ní dále vyhledávají personalisté.
+> <p style="margin-left: 1.3rem"><strong>Evropská komise</strong> považuje za pomocný takový nástroj umělé inteligence, který v životopisech rozpozná informace a podle nich je uspořádá do databáze, pokud už v ní dále vyhledávají personalisté.</p>
 >
-> **Ombudsmanka** upozorňuje, že problém může vzniknout už v prvním kroku samotného třídění. Systém si nemusí poradit například s netypicky uspořádaným životopisem. Nebo špatně zpracuje několikaletou pracovní pauzu, vzniklou kvůli rodičovské dovolené či péči o blízkého. Uchazeč může být znevýhodněný dříve, než se jeho životopis dostane do rukou personalisty.
+> <p style="margin-left: 1.3rem"><strong>Ombudsmanka</strong> upozorňuje, že problém může vzniknout už v prvním kroku samotného třídění. Systém si nemusí poradit například s netypicky uspořádaným životopisem. Nebo špatně zpracuje několikaletou pracovní pauzu, vzniklou kvůli rodičovské dovolené či péči o blízkého. Uchazeč může být znevýhodněný dříve, než se jeho životopis dostane do rukou personalisty.</p>
 >
 > <ul style="margin-bottom: 1rem">
 >   <li style="margin-bottom: 0"><strong>Vyhodnocování rizik podle lokality v policejní činnosti</strong></li>
 > </ul>
 >
-> **Evropská komise** nepovažuje za vysoce rizikovou AI, která pro policii vyhodnocuje riziko pro určitou oblast, pokud neposuzuje konkrétní lidi.
+> <p style="margin-left: 1.3rem"><strong>Evropská komise</strong> nepovažuje za vysoce rizikovou AI, která pro policii vyhodnocuje riziko pro určitou oblast, pokud neposuzuje konkrétní lidi.</p>
 >
-> **Ombudsmanka** upozorňuje, že pokud AI označí určitou oblast za rizikovější a doporučí tam více policejní přítomnost, může to znevýhodnit místní obyvatele. Čím více kontrol policie provádí, tím více incidentů zaznamená. Systém  pak z těchto údajů znovu vychází a riziko dál zvyšuje.
+> <p style="margin-left: 1.3rem"><strong>Ombudsmanka</strong> upozorňuje, že pokud AI označí určitou oblast za rizikovější a doporučí tam více policejní přítomnost, může to znevýhodnit místní obyvatele. Čím více kontrol policie provádí, tím více incidentů zaznamená. Systém  pak z těchto údajů znovu vychází a riziko dál zvyšuje.</p>
 
 > **Jaké pojistky musí mít vysoce rizikové systémy umělé inteligence podle nařízení o umělé inteligenci?**
 >
