@@ -1,0 +1,22 @@
+diff --git a/dist/field-types.d.ts b/dist/field-types.d.ts
+index 58889eb869fd05ae868bf810d3e3672b74410660..70b91c2f1a97f262aa9841621fcce59b658c0adb 100644
+--- a/dist/field-types.d.ts
++++ b/dist/field-types.d.ts
+@@ -113,7 +113,7 @@ export declare const n: {
+     /** Object schema */
+     object: <T extends z.ZodRawShape>(shape: T) => z.ZodObject<{ -readonly [P in keyof T]: T[P]; }, z.core.$strip>;
+     /** Array schema */
+-    array: <T extends z.ZodTypeAny>(schema: T) => z.ZodArray<T>;
++    array: <T extends z.ZodTypeAny>(schema: T, _hints?: LayoutHints) => z.ZodArray<T>;
+     /**
+      * Enum schema — a closed option list, rendered as a select.
+      *
+@@ -130,7 +130,7 @@ export declare const n: {
+         boolean: () => WithOrderBy<z.ZodCoercedBoolean<unknown>>;
+     };
+     /** Boolean / checkbox */
+-    boolean: () => WithOrderBy<z.ZodBoolean>;
++    boolean: (_hints?: LayoutHints) => WithOrderBy<z.ZodBoolean>;
+     /** Number input with optional min/max/step */
+     number: (hints?: NumberHints) => WithOrderBy<z.ZodNumber>;
+     /** Image picker (opens media library). Accepts hints for the scanner; no Zod validation applied. */

@@ -48,7 +48,7 @@ Přeměna velkokapacitních ústavů v komunitní služby vázne u lidí s post
 
 Situaci vyostřuje stárnutí populace. V Česku je každý pátý obyvatel starší 65 let. *„Ačkoli většina lidí chce zůstat doma, v roce 2024 směřovalo 71 procent veřejných dotací na služby pro seniory do pobytových zařízení. Stát by měl zaplatit rozvoj terénní péče a lépe se připravit na postupující stárnutí populace přijetím nové strategie stárnutí společnosti,“* říká Eva Kostolanská s odkazem na blížící se dosažení důchodového věku u populačně silných ročníků.
 
-<br />
+&nbsp;
 
 **Klima a právní stát: Chybí měřitelné výsledky i podpora veřejnosti**
 
@@ -56,7 +56,7 @@ Extrémní vedra a sucho už nejsou jen hypotetickým tématem, ale přímou hro
 
 Účinná řešení všech těchto problémů se přitom neobejdou bez otevřené spolupráce s veřejností a neziskovým sektorem. Zpráva ale upozorňuje na zhoršující se podmínky pro neziskové organizace, zužování prostoru pro zapojování veřejnosti do rozhodování státu i časté zrychlené přijímání zákonů. *„Občanská společnost není nepřítel, ale klíčový partner, který kontroluje veřejnou moc. Stát musí neziskovým organizacím zajistit bezpečný prostor, stabilní financování a nastavit jasná pravidla, jak bude názory veřejnosti při tvorbě zákonů zohledňovat,“* uzavírá ombudsmanka Eva Kostolanská.
 
-<br />
+&nbsp;
 
 > Zpráva o stavu lidských práv je prvním výročním hodnocením české národní lidskoprávní instituce (NHRI) a hodnotí především období **od července 2025 do června 2026** (s přesahem do širších souvislostí).
 >

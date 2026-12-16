@@ -16,6 +16,12 @@ const core = createCmsCore({
     if (removed.has(path)) throw new Error(`Removed in test: ${path}`);
     return writes.get(path) ?? disk.readFile(path);
   },
+  // Nua reads an entry as bytes to hash it, so the in-memory writes have to show here too.
+  readBytes: async path => {
+    if (removed.has(path)) throw new Error(`Removed in test: ${path}`);
+    const written = writes.get(path);
+    return written === undefined ? disk.readBytes(path) : new TextEncoder().encode(written);
+  },
   writeFile: async (path, value) => { removed.delete(path); writes.set(path, value); },
   remove: async path => { writes.delete(path); removed.add(path); },
   exists: async path => !removed.has(path) && (writes.has(path) || disk.exists(path)),
@@ -98,6 +104,7 @@ for (const [name, definition] of Object.entries(collections)) {
   const body = definition.fields.find(field => field.name === 'body');
   if (body) assert.equal(body.type, 'textarea', `${name}.body must have an editable multiline form control`);
   if (richBody) assert.equal(body, undefined, `${name}: body must be the visual editor, not a frontmatter field`);
+  if (allowedEmpty.has(name) && !definition.entries?.length) continue;
   const path = definition.entries?.[0]?.sourcePath;
   assert.ok(path, `${name}: representative entry exists`);
   const slug = definition.entries?.[0]?.slug ?? path.slice(definition.path.length + 1).replace(/\.yaml$/, '');

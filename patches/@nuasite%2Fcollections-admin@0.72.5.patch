@@ -1,5 +1,5 @@
 diff --git a/src/app.tsx b/src/app.tsx
-index ab9d1d425c24875b4123f3a2eb821cabf2a3193d..8108b56c8c2c29e9dd32a03c1a87789d1e55f0ad 100644
+index ef47096416b53e7f28181ecbab0e1d26fa39b832..21dfcfdbf831dbf9ee27ba3aa270648ec17f59ee 100644
 --- a/src/app.tsx
 +++ b/src/app.tsx
 @@ -204,11 +204,12 @@ function Sidebar({ collections, locale, loading, error, activeCollection, onSele
@@ -188,7 +188,7 @@ index 517b4cedded32c7c8c34bf72cb6f92ae910be569..7b22e4f57bc5def31533b15d48e1bdf5
  					</div>
  				)
 diff --git a/src/entry-editor.tsx b/src/entry-editor.tsx
-index ea69b2b7527b3293e58a3c72d0c67c43151197dc..91a326e115218b338e4c423040545cdc7de516f1 100644
+index 30f6af102b3e5bed20386bcac5d8b862fe540354..d1ee4a4f8ca7cc6cbb7c0068d3162923103c7e3b 100644
 --- a/src/entry-editor.tsx
 +++ b/src/entry-editor.tsx
 @@ -8,7 +8,7 @@
@@ -235,7 +235,7 @@ index ea69b2b7527b3293e58a3c72d0c67c43151197dc..91a326e115218b338e4c423040545cdc
  type SaveStatus =
  	| { kind: 'idle' }
  	| { kind: 'saving' }
-@@ -245,6 +273,15 @@ export function EntryEditor({ client, definition, collection, slug, onDeleted, o
+@@ -254,6 +282,15 @@ export function EntryEditor({ client, definition, collection, slug, onDeleted, o
  		}
  	}, [client, collection, slug, fields, saver])
  
@@ -251,7 +251,7 @@ index ea69b2b7527b3293e58a3c72d0c67c43151197dc..91a326e115218b338e4c423040545cdc
  	// Load component definitions for the MDX editor (once per client; mdx only).
  	useEffect(() => {
  		if (!isMdx) return
-@@ -403,6 +440,13 @@ export function EntryEditor({ client, definition, collection, slug, onDeleted, o
+@@ -412,6 +449,13 @@ export function EntryEditor({ client, definition, collection, slug, onDeleted, o
  			<div className="nua-cadmin-editor-toolbar">
  				<StatusBadge status={status} />
  				<span className="nua-cadmin-spacer" />
@@ -262,10 +262,10 @@ index ea69b2b7527b3293e58a3c72d0c67c43151197dc..91a326e115218b338e4c423040545cdc
 +						</a>
 +					)
 +					: null}
- 				<button type="button" className="nua-cadmin-btn nua-cadmin-btn-ghost" onClick={() => void onRename()}>Rename</button>
- 				<button type="button" className="nua-cadmin-btn nua-cadmin-btn-danger" onClick={() => void onDelete()}>Delete</button>
- 			</div>
-@@ -422,21 +466,18 @@ export function EntryEditor({ client, definition, collection, slug, onDeleted, o
+ 				{/* A save in flight is about to change the version these would carry, and be refused for it. */}
+ 				<button type="button" className="nua-cadmin-btn nua-cadmin-btn-ghost" disabled={status.kind === 'saving'} onClick={() => void onRename()}>
+ 					Rename
+@@ -436,21 +480,18 @@ export function EntryEditor({ client, definition, collection, slug, onDeleted, o
  						? (
  							<div className="nua-cadmin-field">
  								<div className="nua-cadmin-field-label">
@@ -396,7 +396,7 @@ index 85fa0f8cef4e5770c4f335a97d82ffa784affede..9b5646105722bbb730c25c1e5c09f4af
  			))}
  		</div>
 diff --git a/src/styles.css b/src/styles.css
-index 83db348aa65425d7ea8b2a9d48e002c961bd203b..0ab6d192eafea88dcab68f688f689ff6148aac84 100644
+index 446f082e5a48727501b9530d036465554e3922ea..f501476ef388b802e42879a38d7eb01ba006b78a 100644
 --- a/src/styles.css
 +++ b/src/styles.css
 @@ -88,6 +88,13 @@

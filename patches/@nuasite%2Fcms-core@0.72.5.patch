@@ -1,0 +1,101 @@
+diff --git a/dist/collection-scanner.js b/dist/collection-scanner.js
+index 8f6c871ca588d7f328c24d44d733e561e913981a..c32844fdcf9831af33eacdbeedc6f916f927d5a5 100644
+--- a/dist/collection-scanner.js
++++ b/dist/collection-scanner.js
+@@ -440,6 +440,7 @@ async function buildDataCollectionDefinition(fs, basePath, sources, collectionNa
+     const sourceBasePath = getCollectionSourceBasePath(basePath, collectionName, contentDir);
+     const fieldMap = new Map();
+     const entryInfos = [];
++    let dataHasDraft = false;
+     const ext = sources.some(s => s.relPath.endsWith('.json'))
+         ? 'json'
+         : sources.some(s => s.relPath.endsWith('.yaml'))
+@@ -464,10 +465,14 @@ async function buildDataCollectionDefinition(fs, basePath, sources, collectionNa
+         // deliberate change from the old `name`-first order; declare `titleField` to
+         // pin a different field.
+         const title = deriveEntryTitle(data);
++        const draft = data.draft === true;
++        if (draft)
++            dataHasDraft = true;
+         entryInfos.push({
+             slug: source.slug,
+             title,
+             sourcePath: path.join(sourceBasePath, source.relPath),
++            ...(draft ? { draft: true } : {}),
+             data,
+         });
+         collectFieldObservations(fieldMap, data, sources.length);
+@@ -476,6 +481,7 @@ async function buildDataCollectionDefinition(fs, basePath, sources, collectionNa
+         path: sourceBasePath,
+         type: 'data',
+         fileExtension: ext,
++        supportsDraft: dataHasDraft,
+     });
+ }
+ /**
+@@ -1184,6 +1190,31 @@ export async function scanCollections(fs, contentDir = 'src/content', parseCache
+         pairImageAltFields(def.fields);
+     assignSemanticRoles(collections);
+     applyCollectionOrderBy(collections, parsed);
++    // Optional project-level field vocabulary, applied after schema labels so shared
++    // sub-schemas can be presented in the language of each collection.
++    try {
++        const labels = JSON.parse(await fs.readFile('src/lib/field-labels.json'));
++        const collectionLabels = JSON.parse(await fs.readFile('src/lib/collection-labels.json'));
++        for (const [name, definition] of Object.entries(collections)) {
++            const locale = name.endsWith('-en') ? 'en' : 'cs';
++            const words = labels[locale] ?? {};
++            const localize = (fields) => {
++                for (const field of fields) {
++                    const translation = words[field.name];
++                    const foreignLabel = locale === 'en' && field.label && /[áčďéěíňóřšťúůýž]|^(Nadpis|Název|Popis|Odkaz|Jméno|Pořadí|Role a agenda)/i.test(field.label);
++                    const standardContentLabel = (field.name === 'body' || field.name === 'perex') && name !== 'alert' && name !== 'alert-en';
++                    if (translation && (!field.label || foreignLabel || standardContentLabel))
++                        field.label = translation;
++                    if (field.type === 'reference' && field.collection && collectionLabels[field.collection])
++                        field.label = collectionLabels[field.collection].label;
++                    if (field.fields)
++                        localize(field.fields);
++                }
++            };
++            localize(definition.fields);
++        }
++    }
++    catch { /* optional field vocabulary */ }
+     warnOnPathnameCollisions(collections);
+     // The report has to describe the disk as this scan found it, so it is built here and not
+     // when someone asks for it later; a caller that will not ask does not pay for it. And it
+diff --git a/dist/content-config-ast.js b/dist/content-config-ast.js
+index 0d8561b80885c7a74b1ea321ad67a9c4872636b4..a4edddb7174cae20691ae1a277a39d343fea3f7b 100644
+--- a/dist/content-config-ast.js
++++ b/dist/content-config-ast.js
+@@ -1365,6 +1365,14 @@ function analyzeBaseCall(node, field, bindings) {
+     // and a plain `z.boolean()` declares the very same field.
+     if ((ns === 'z' || ns === 'n') && fn === 'boolean') {
+         field.type = 'boolean';
++        if (ns === 'n') {
++            const hintsArg = node.arguments[0];
++            if (hintsArg?.type === 'ObjectExpression') {
++                const layout = parseFieldLayoutFromObject(hintsArg);
++                if (layout)
++                    field.layout = layout;
++            }
++        }
+         return;
+     }
+     // (z|n).enum([...])  →  select with options
+@@ -1401,6 +1409,14 @@ function analyzeBaseCall(node, field, bindings) {
+     }
+     // (z|n).array(<inner>)  →  array; inspect the element type
+     if ((ns === 'z' || ns === 'n') && fn === 'array') {
++        if (ns === 'n') {
++            const hintsArg = node.arguments[1];
++            if (hintsArg?.type === 'ObjectExpression') {
++                const layout = parseFieldLayoutFromObject(hintsArg);
++                if (layout)
++                    field.layout = layout;
++            }
++        }
+         const innerRaw = node.arguments[0];
+         if (!innerRaw)
+             return;

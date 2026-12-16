@@ -1,0 +1,149 @@
+diff --git a/node_modules/@nuasite/cms-sidecar/.bun-tag-ecb9e479641698da b/.bun-tag-ecb9e479641698da
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/dist/cli.bundle.js b/dist/cli.bundle.js
+index 6cfaf679e762e90faf6fef9db9cd7335edb0090a..6484ebd7feba4ce5bb017858aead38ae7ec93ecf 100755
+--- a/dist/cli.bundle.js
++++ b/dist/cli.bundle.js
+@@ -28292,7 +28292,41 @@ function createServer(opts) {
+     const { routes, site } = await collectionRoutes.get().catch(() => ({ routes: new Map, site: siteUrls(null) }));
+     const route2 = routes.get(collection);
+     const all = (def.entries ?? []).map((e) => entryWithPageUrl(def, e, route2, site));
+-    const filtered = filterByDraft(all, query.draft);
++    let filtered = filterByDraft(all, query.draft);
++    const sort = url.searchParams.get('sort');
++    const requestedField = url.searchParams.get('sortField');
++    const dateField = def.fields.find(field => field.name === requestedField && (field.type === 'date' || field.type === 'datetime'));
++    const key = requestedField === 'title' ? 'title' : dateField?.name ?? (requestedField ? undefined : def.orderBy);
++    if (key && (sort === 'asc' || sort === 'desc')) {
++        const direction = sort === 'desc' ? -1 : 1;
++        const locale = collection.endsWith('-en') ? 'en' : 'cs';
++        // Normalize before comparison: YAML dates, ISO strings, empty editor writes
++        // and invalid legacy dates can coexist. Undated entries stay last both ways.
++        const value = (entry) => {
++            if (key === 'title')
++                return entry.title || entry.slug;
++            const raw = entry.data?.[key];
++            if (raw == null || raw === '')
++                return undefined;
++            const time = raw instanceof Date ? raw.getTime() : Date.parse(String(raw));
++            return Number.isFinite(time) ? time : undefined;
++        };
++        filtered = [...filtered].sort((a, b) => {
++            const left = value(a);
++            const right = value(b);
++            const tie = (a.title || a.slug).localeCompare(b.title || b.slug, locale) || a.slug.localeCompare(b.slug, locale);
++            if (left === undefined && right === undefined)
++                return tie;
++            if (left === undefined)
++                return 1;
++            if (right === undefined)
++                return -1;
++            const order = typeof left === 'number' && typeof right === 'number'
++                ? left - right
++                : String(left).localeCompare(String(right), locale);
++            return order * direction || tie;
++        });
++    }
+     const offset = decodeCursor(query.cursor);
+     const limit = query.limit ?? DEFAULT_LIMIT;
+     const page = filtered.slice(offset, offset + limit);
+@@ -28489,7 +28523,24 @@ function createServer(opts) {
+       }
+     }
+     const offset = projectOffset ?? 0;
+-    const projectImages = filterMediaItems(await listProjectImages(fs3, { exclude: { dir: adapter.staticFiles?.dir, root } }), type);
++    const localImages = await listProjectImages(fs3, { exclude: { dir: adapter.staticFiles?.dir, root } });
++    let scanned = localImages;
++    try {
++        // Media the content links to on the CDN, indexed by the project. Deduplicated against the
++        // scan only, never against this page's adapter items: the offset in the cursor has to
++        // count into the same list on every page.
++        const referenced = JSON.parse(await fs3.readFile('src/lib/content-media.json'));
++        const seen = new Set();
++        const unique = referenced.filter(item => !seen.has(item.url) && seen.add(item.url));
++        // Real site photographs first, then the project's own files, then linked documents.
++        scanned = [
++            ...unique.filter(item => item.contentType.startsWith('image/')),
++            ...localImages.filter(item => !seen.has(item.url)),
++            ...unique.filter(item => !item.contentType.startsWith('image/')),
++        ];
++    }
++    catch { /* optional content-media index */ }
++    const projectImages = filterMediaItems(scanned, type);
+     const slice = projectImages.slice(offset, offset + Math.max(0, limit - items.length));
+     items.push(...slice);
+     const next = offset + slice.length;
+diff --git a/dist/server.js b/dist/server.js
+index 58a46ca3ebd94c84a9242574cf6302e83b7d6374..4012e396cf7e5283cf42a5edfe500e65061f71fe 100644
+--- a/dist/server.js
++++ b/dist/server.js
+@@ -760,7 +760,41 @@ export function createServer(opts) {
+         const { routes, site } = await collectionRoutes.get().catch(() => ({ routes: new Map(), site: siteUrls(null) }));
+         const route = routes.get(collection);
+         const all = (def.entries ?? []).map(e => entryWithPageUrl(def, e, route, site));
+-        const filtered = filterByDraft(all, query.draft);
++        let filtered = filterByDraft(all, query.draft);
++        const sort = url.searchParams.get('sort');
++        const requestedField = url.searchParams.get('sortField');
++        const dateField = def.fields.find(field => field.name === requestedField && (field.type === 'date' || field.type === 'datetime'));
++        const key = requestedField === 'title' ? 'title' : dateField?.name ?? (requestedField ? undefined : def.orderBy);
++        if (key && (sort === 'asc' || sort === 'desc')) {
++            const direction = sort === 'desc' ? -1 : 1;
++            const locale = collection.endsWith('-en') ? 'en' : 'cs';
++            // Normalize before comparison: YAML dates, ISO strings, empty editor writes
++            // and invalid legacy dates can coexist. Undated entries stay last both ways.
++            const value = (entry) => {
++                if (key === 'title')
++                    return entry.title || entry.slug;
++                const raw = entry.data?.[key];
++                if (raw == null || raw === '')
++                    return undefined;
++                const time = raw instanceof Date ? raw.getTime() : Date.parse(String(raw));
++                return Number.isFinite(time) ? time : undefined;
++            };
++            filtered = [...filtered].sort((a, b) => {
++                const left = value(a);
++                const right = value(b);
++                const tie = (a.title || a.slug).localeCompare(b.title || b.slug, locale) || a.slug.localeCompare(b.slug, locale);
++                if (left === undefined && right === undefined)
++                    return tie;
++                if (left === undefined)
++                    return 1;
++                if (right === undefined)
++                    return -1;
++                const order = typeof left === 'number' && typeof right === 'number'
++                    ? left - right
++                    : String(left).localeCompare(String(right), locale);
++                return order * direction || tie;
++            });
++        }
+         const offset = decodeCursor(query.cursor);
+         const limit = query.limit ?? DEFAULT_LIMIT;
+         const page = filtered.slice(offset, offset + limit);
+@@ -987,7 +1021,24 @@ export function createServer(opts) {
+         // The scan is one unpaginated list, so its filter is a plain one — and the offset the cursor
+         // carries indexes the *filtered* list, which is stable for as long as the tree is.
+         const offset = projectOffset ?? 0;
+-        const projectImages = filterMediaItems(await listProjectImages(fs, { exclude: { dir: adapter.staticFiles?.dir, root } }), type);
++        const localImages = await listProjectImages(fs, { exclude: { dir: adapter.staticFiles?.dir, root } });
++        let scanned = localImages;
++        try {
++            // Media the content links to on the CDN, indexed by the project. Deduplicated against the
++            // scan only, never against this page's adapter items: the offset in the cursor has to
++            // count into the same list on every page.
++            const referenced = JSON.parse(await fs.readFile('src/lib/content-media.json'));
++            const seen = new Set();
++            const unique = referenced.filter(item => !seen.has(item.url) && seen.add(item.url));
++            // Real site photographs first, then the project's own files, then linked documents.
++            scanned = [
++                ...unique.filter(item => item.contentType.startsWith('image/')),
++                ...localImages.filter(item => !seen.has(item.url)),
++                ...unique.filter(item => !item.contentType.startsWith('image/')),
++            ];
++        }
++        catch { /* optional content-media index */ }
++        const projectImages = filterMediaItems(scanned, type);
+         const slice = projectImages.slice(offset, offset + Math.max(0, limit - items.length));
+         items.push(...slice);
+         const next = offset + slice.length;

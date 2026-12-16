@@ -51,11 +51,11 @@
     "yaml": "^2.9.0"
   },
   "patchedDependencies": {
-    "@nuasite/cms@0.63.1": "patches/@nuasite%2Fcms@0.63.1.patch",
-    "@nuasite/cms-core@0.63.1": "patches/@nuasite%2Fcms-core@0.63.1.patch",
-    "@nuasite/cms-client@0.63.1": "patches/@nuasite%2Fcms-client@0.63.1.patch",
-    "@nuasite/cms-sidecar@0.63.1": "patches/@nuasite%2Fcms-sidecar@0.63.1.patch",
-    "@nuasite/cms-mdx-editor@0.63.1": "patches/@nuasite%2Fcms-mdx-editor@0.63.1.patch",
-    "@nuasite/collections-admin@0.63.1": "patches/@nuasite%2Fcollections-admin@0.63.1.patch"
+    "@nuasite/cms@0.72.5": "patches/@nuasite%2Fcms@0.72.5.patch",
+    "@nuasite/cms-core@0.72.5": "patches/@nuasite%2Fcms-core@0.72.5.patch",
+    "@nuasite/cms-client@0.72.5": "patches/@nuasite%2Fcms-client@0.72.5.patch",
+    "@nuasite/cms-sidecar@0.72.5": "patches/@nuasite%2Fcms-sidecar@0.72.5.patch",
+    "@nuasite/cms-mdx-editor@0.72.5": "patches/@nuasite%2Fcms-mdx-editor@0.72.5.patch",
+    "@nuasite/collections-admin@0.72.5": "patches/@nuasite%2Fcollections-admin@0.72.5.patch"
   }
 }

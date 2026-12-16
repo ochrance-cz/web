@@ -38,7 +38,7 @@ Zda výjimka platí, posuzuje sám poskytovatel systému (typicky soukromá firm
 
  *„Výjimky by měly skutečně zůstat výjimkami. Měli bychom je vykládat co nejúžeji. V opačném případě hrozí obcházení pravidel,“* varuje Kostolanská.
 
-<br />
+&nbsp;
 
 > **Příklady konkrétních situací, kdy se ombudsmanka rozchází s názorem Evropské komise**
 >
@@ -86,7 +86,7 @@ Zda výjimka platí, posuzuje sám poskytovatel systému (typicky soukromá firm
 >
 > Aktuálně Evropská komise připravuje pokyny k vysoce rizikovým systémům. Pro podstatnou část těchto systémů začnou platit pravidla od 2. prosince 2027.
 
-<br />
+&nbsp;
 
 **Příloha**
 

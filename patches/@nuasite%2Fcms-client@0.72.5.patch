@@ -1,0 +1,30 @@
+diff --git a/dist/client.d.ts b/dist/client.d.ts
+index 39c934996b855a215dee8b01ab14fe19f579570c..50f8c10d9feb8b35db691fcc74b07f9dbe8436d0 100644
+--- a/dist/client.d.ts
++++ b/dist/client.d.ts
+@@ -123,6 +123,10 @@ export interface GetEntriesOptions {
+     /** Opaque continuation cursor from a previous page's `cursor`. */
+     cursor?: string;
+     limit?: number;
++    /** Sort direction for the collection's declared orderBy field. */
++    sort?: 'asc' | 'desc';
++    /** Sort by title or a declared date field; omitted for the collection default. */
++    sortField?: string;
+ }
+ export interface CmsClient {
+     getProject(): Promise<CmsProjectModel>;
+diff --git a/dist/client.js b/dist/client.js
+index e0577cf7595200eae843d5f463538c4f3edb9ddf..c3d599a639159483d2e075845133818e6e302418 100644
+--- a/dist/client.js
++++ b/dist/client.js
+@@ -182,6 +182,10 @@ export function createClient(apiBase) {
+                 params.set('cursor', options.cursor);
+             if (options.limit !== undefined)
+                 params.set('limit', String(options.limit));
++            if (options.sort !== undefined)
++                params.set('sort', options.sort);
++            if (options.sortField !== undefined)
++                params.set('sortField', options.sortField);
+             const query = params.toString();
+             const suffix = query === '' ? '' : `?${query}`;
+             return request(`/collections/${encodeURIComponent(collection)}/entries${suffix}`);
