@@ -73,27 +73,21 @@ Zda výjimka platí, posuzuje sám poskytovatel systému (typicky soukromá firm
 
 > **Jaké pojistky musí mít vysoce rizikové systémy umělé inteligence podle nařízení o umělé inteligenci?**
 >
->  
 >
 > * **Povinný lidský dohled:** Vysoce rizikový systém nesmí běžet bez kontroly. Provozovatel musí zajistit účinný dohled proškoleným člověkem.
 >
->  
 >
 > * **Právo na vysvětlení**: Člověk musí dostat jasné vysvětlení, pokud má rozhodnutí AI vliv na jeho práva (např. neudělení dávky, zamítnutí úvěru či vyřazení z náboru).
 >
->  
 >
 > * **Předchozí posouzení dopadů na lidská práva**: Úřady a poskytovatelé veřejných služeb musí ještě před spuštěním systému detailně zhodnotit, jak technologie dopadne na práva lidí a skupin obyvatel ve zranitelném postavení (např. děti, lidé s postižením či starší lidi).
 >
->  
 >
 > * **Ochrana před diskriminací**: Algoritmy a trénovací data musí být testovány tak, aby bylo možné odhalovat a předcházet zkreslení, které může lidi diskriminovat.
 >
->  
 >
 > * **Černá skříňka se záznamem (auditovatelnost)**: Systém musí automaticky uchovávat detailní provozní záznamy. Při stížnosti či soudním sporu musí být zpětně dohledatelné, jak systém pracoval.
 >
->  
 >
 > * **Veřejná kontrola:** U vysoce rizikových systémů platí registrační povinnosti, díky nimž lze řadu z nich dohledat ve veřejné evropské databázi.
 >
