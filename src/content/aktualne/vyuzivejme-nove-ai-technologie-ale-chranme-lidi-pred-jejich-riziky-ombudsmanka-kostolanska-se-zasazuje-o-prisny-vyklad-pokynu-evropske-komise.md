@@ -30,16 +30,10 @@ draft: false
 > * Omezené riziko: Klade se důraz na transparentnost. U výstupů je nutné označit AI obsah.
 >
 > * Minimální nebo žádné riziko: Žádná pravidla nejsou zavedena.
->
-> <br />
 
 > **Jakou roli má ombudsmanka v oblasti umělé inteligence?**
 >
->  
->
 > Každý členský stát Evropské unie určil, které jeho orgány mají chránit základní lidská práva při používání systémů umělé inteligence. V České republice tento úkol připadl ombudsmance, která zároveň zastává roli [národní lidskoprávní instituce](https://www.ochrance.cz/pusobnost/ochrana-prosazovani-zakladnich-prav-nhri/), a dále [Úřadu pro ochranu osobních údajů](https://uoou.gov.cz/).
-
-<br />
 
 A právě k tomu směřují i připomínky, které Kostolanská adresovala Evropské komisi. Už v roce 2024 evropské nařízení o umělé inteligenci (tzv. AI Act), označilo za vysoce rizikové AI systémy ty,  které jsou schopné ohrozit bezpečnost nebo základní práva člověka. Patří mezi ně například systémy zaváděné do citlivých oblastí, jako je vzdělávání, zaměstnávání, sociální dávky a základní služby, policejní činnost, soudnictví nebo třeba poskytování azylu. Zařazení systémů mezi vysoce rizikové přitom neznamená jejich zákaz, podléhají však přísnějším pravidlům.
 
