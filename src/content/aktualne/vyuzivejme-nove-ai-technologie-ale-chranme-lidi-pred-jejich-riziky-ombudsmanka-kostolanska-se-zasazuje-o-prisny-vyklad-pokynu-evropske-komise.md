@@ -17,11 +17,7 @@ draft: false
 
 > **Systémy umělé inteligence** jsou nástroje, které pomocí umělé inteligence třeba vytvářejí texty, obrázky, vyhodnocují informace, doporučují řešení nebo rozhodnutí.
 >
->  
->
 > [Akt o umělé inteligenci definuje čtyři úrovně rizika pro systémy AI](https://digital-strategy.ec.europa.eu/cs/policies/regulatory-framework-ai#1720699867912-0)
->
->  
 >
 > 1. Nepřijatelné riziko: Tyto systémy jsou zakázané.
 >
