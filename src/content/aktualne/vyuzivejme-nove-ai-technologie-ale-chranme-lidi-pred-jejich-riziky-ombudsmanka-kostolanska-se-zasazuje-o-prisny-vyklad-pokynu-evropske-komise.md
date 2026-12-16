@@ -23,13 +23,13 @@ draft: false
 >
 >  
 >
-> * Nepřijatelné riziko: Tyto systémy jsou zakázané.
+> 1. Nepřijatelné riziko: Tyto systémy jsou zakázané.
 >
-> * Vysoké riziko: Od 2. prosince 2027 budou vysoce rizikové systémy před uvedením na trh podléhat přísným povinnostem.
+> 2. Vysoké riziko: Od 2. prosince 2027 budou vysoce rizikové systémy před uvedením na trh podléhat přísným povinnostem.
 >
-> * Omezené riziko: Klade se důraz na transparentnost. U výstupů je nutné označit AI obsah.
+> 3. Omezené riziko: Klade se důraz na transparentnost. U výstupů je nutné označit AI obsah.
 >
-> * Minimální nebo žádné riziko: Žádná pravidla nejsou zavedena.
+> 4. Minimální nebo žádné riziko: Žádná pravidla nejsou zavedena.
 
 > **Jakou roli má ombudsmanka v oblasti umělé inteligence?**
 >
