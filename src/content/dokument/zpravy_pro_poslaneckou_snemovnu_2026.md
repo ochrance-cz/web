@@ -18,3 +18,4 @@ Příloha: [Věci, v nichž nebylo dosaženo nápravy](https://cdn.nuasite.com/a
 [Zpráva za 3. čtvrtletí roku 2026](/assets/c081532af57b-2026-iii-q.pdf)
 
 -   [Shrnutí z agendy ombudsmanky](/assets/f91528637fe6-2026-iii-q-shrnuti-vop.pdf)
+-   [Shrnutí z agendy dětského ombudsmana](/assets/34fb680b7994-2026-iii-q-shrnuti-do.pdf)
