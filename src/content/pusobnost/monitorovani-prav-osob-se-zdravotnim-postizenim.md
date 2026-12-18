@@ -15,7 +15,7 @@ Spolupracujeme také s organizacemi, které monitorují dodržování Úmluvy v 
 
 Naším cílem je posilovat přístupnost informací pro všechny bez rozdílu. Jako první a jediní v České republice jsme proto přeložili celou [Úmluvu OSN do znakového jazyka](/umluva/) a snažíme se zpřístupňovat informace [ve formě pro snadné čtení](https://cdn.nuasite.com/assets/ochrance-web-lj8h86/media/pusobnost/monitorovani-prav-osob-se-zdravotnim-postizenim/mezinarodni_umluva_ETR.pdf).
 
-[Váš hlas V OSN. Jak připravit alternativní zprávu o právech lidí s postižením?](/pusobnost/vas-hlas-v-osn-prezentace.pdf)
+**Váš hlas V OSN.** [Jak připravit alternativní zprávu o právech lidí s postižením?](/pusobnost/vas-hlas-v-osn-prezentace.pdf)
 
 \{\{\< rozbal "Poradní orgán pro oblast práv lidí s postižením" >}}
 
