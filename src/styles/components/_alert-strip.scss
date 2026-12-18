@@ -20,6 +20,49 @@
       }
     }
   }
+
+  &-toggle {
+    all: unset;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 2px;
+    }
+
+    &::after {
+      content: " \25BE";
+    }
+
+    &[aria-expanded="true"]::after {
+      content: " \25B4";
+    }
+  }
+
+  &-body {
+    margin-top: 0.75rem;
+    font-weight: normal;
+
+    p {
+      font-weight: normal;
+      margin: 0 0 0.75rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      a {
+        display: inline;
+      }
+    }
+  }
 }
 
 @media only print {

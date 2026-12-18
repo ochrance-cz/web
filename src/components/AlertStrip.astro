@@ -1,16 +1,78 @@
 ---
 // Site-wide alert strip. Renders only when active.
+// With `body`, the title is a disclosure button (aria-expanded, collapsed by default)
+// that reveals the paragraphs below it. E-mails and URLs in the body become links.
 interface Props {
   active?: boolean;
   title?: string;
   href?: string;
   prefix?: string;
+  body?: string;
 }
 
-const { active = false, title = '', href = '', prefix } = Astro.props;
+const { active = false, title = '', href = '', prefix, body = '' } = Astro.props;
+
+type Part = { text?: string; href?: string; label?: string; trail?: string };
+type Paragraph = { lead: string; parts: Part[] };
+
+const paragraphs: Paragraph[] = body
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean)
+  .map((text) => {
+    const m = text.match(/^([^\-\n]+?) - (.*)$/s);
+    const lead = m ? m[1] : '';
+    const rest = m ? m[2] : text;
+    const parts: Part[] = rest.split(/(\S+@\S+\.\S+|https?:\/\/\S+)/).map((s, i) => {
+      if (i % 2 === 0) return { text: s };
+      const trail = s.match(/[.,;:]+$/)?.[0] ?? '';
+      const core = s.slice(0, s.length - trail.length);
+      const isMail = core.includes('@') && !core.startsWith('http');
+      return { href: isMail ? `mailto:${core}` : core, label: core, trail };
+    });
+    return { lead, parts };
+  });
 ---
 {active && (
   <div class="_alert-strip">
-    <p>{prefix ? `${prefix}: ` : ''}<a href={href}>{title}</a></p>
+    {body ? (
+      <>
+        <p>
+          <button type="button" class="_alert-strip-toggle" aria-expanded="false" aria-controls="alert-strip-body" data-alert-toggle>
+            {prefix ? `${prefix}: ` : ''}{title}
+          </button>
+        </p>
+        <div id="alert-strip-body" class="_alert-strip-body" hidden>
+          {paragraphs.map((par) => (
+            <p>
+              {par.lead && <strong>{par.lead}</strong>}
+              {par.lead && ' - '}
+              {par.parts.map((part) =>
+                part.href ? (
+                  <>
+                    <a href={part.href}>{part.label}</a>
+                    {part.trail}
+                  </>
+                ) : (
+                  part.text
+                ),
+              )}
+            </p>
+          ))}
+        </div>
+      </>
+    ) : (
+      <p>{prefix ? `${prefix}: ` : ''}<a href={href}>{title}</a></p>
+    )}
   </div>
 )}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-alert-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls') ?? '');
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      if (panel) panel.hidden = !open;
+    });
+  });
+</script>

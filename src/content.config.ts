@@ -736,6 +736,7 @@ export const collections = {
       active: n.boolean({ label: 'Zobrazit lištu' }).optional().or(blank),
       prefix: n.text({ label: 'Krátký štítek' }).optional(),
       href: n.url({ label: 'Cíl odkazu' }).optional(),
+      body: n.text({ label: 'Text po rozkliknutí', help: 'Odstavce oddělte prázdným řádkem. E-mail a URL se převedou na odkazy.' }).optional(),
     }),
     cms: { label: 'Informační lišta webu', order: 10, fragment: true, previewOf: '/' },
   }),

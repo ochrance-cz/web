@@ -17,6 +17,7 @@ interface AlertData {
   title?: string;
   href?: string;
   prefix?: string;
+  body?: string;
 }
 
 interface NavData {
@@ -76,6 +77,7 @@ if (!alert) {
         title: typeof a.title === 'string' ? a.title : '',
         href: typeof a.href === 'string' ? a.href : (lang === 'en' ? '/en/' : '/'),
         prefix: typeof a.prefix === 'string' ? a.prefix : '',
+        body: typeof a.body === 'string' ? a.body : '',
       };
     }
   } catch {
