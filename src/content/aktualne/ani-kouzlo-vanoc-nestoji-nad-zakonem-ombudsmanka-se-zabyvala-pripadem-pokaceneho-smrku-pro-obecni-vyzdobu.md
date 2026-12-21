@@ -22,8 +22,6 @@ To posléze potvrdila i ombudmanka Eva Kostolanská. Úřad podle ní neposoudil
 
 Kostolanská navíc poukázala i na možný střet zájmů a další pochybení: *„O kácení žádal za obec starosta a zároveň o něm jako úřad rozhodl. Úřad také opomněl posoudit, zda sousedé mají být účastníky řízení o kácení. Jakmile strom padne, už to nejde vzít zpět. O to důležitější je každou žádost důkladně posoudit.“*
 
-<br />
-
 > **Nesouhlasíte s plánovaným kácením stromu?**
 >
 >  
@@ -34,8 +32,6 @@ Kostolanská navíc poukázala i na možný střet zájmů a další pochybení:
 > * **Požádejte o nahlédnutí do spisu** a vyjádřete se k podkladům, zejména k posudku arboristy. Jako účastník řízení na to máte právo.
 > * **Pokud úřad rozhodne bez vás, podejte odvolání.** Měli jste být účastníky, ale rozhodnutí jste nedostali? Odvolání můžete podat do 30 dnů ode dne, kdy se o vydání rozhodnutí a řešení otázky, jež byla předmětem rozhodování, dozvěděli, nejpozději však do jednoho roku ode dne, kdy bylo rozhodnutí oznámeno poslednímu z účastníků.
 > * **Obraťte se na ekologický spolek.** Spolek může úřad požádat o informování o zahajovaných řízeních. Tato žádost je platná jeden rok ode dne jejího podání, lze ji podávat opakovaně. Pokud následně spolek ve stanovené lhůtě oznámí svoji účast na řízení podle zákona o ochraně přírody a krajiny, získá postavení účastníka.
-
-<br />
 
 > **Co by měly mít na paměti úřady a obce**
 >
@@ -48,3 +44,5 @@ Kostolanská navíc poukázala i na možný střet zájmů a další pochybení:
 > - Úvahu o okruhu účastníků (sousedé, spolky) musí úřad zaznamenat do spisu, a to i tehdy, když dospěje k závěru, že další účastníci nejsou.
 > - Krajské úřady mají tyto chyby obcím aktivně vytýkat a předcházet jejich opakování.
 > - Obce mají žádat o kácení vánočních stromů s dostatečným předstihem, aby se dala věc řádně projednat.
+
+[Zpráva ombudsmanky o šetření](https://eso.ochrance.cz/Nalezene/Edit/15242)
