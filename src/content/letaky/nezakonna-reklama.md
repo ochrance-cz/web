@@ -3,5 +3,5 @@ title: Nezákonná reklama
 situace:
   - diskriminace
   - finance-a-zbozi
-file: https://cdn.nuasite.com/assets/ochrance-web-lj8h86/media/letaky/nezakonna_reklama/nezakonna-reklama.pdf
+file: /uploads/43a32505-49c9-457b-afac-d2ce91bd6a4d.pdf
 ---
